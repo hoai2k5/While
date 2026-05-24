@@ -1,0 +1,259 @@
+<h2>Hiển thị tất cả task — Cách phân nhóm?</h2>
+<p class="subtitle">Panel 290px · Tất cả task trong ngày · Priority tasks được đánh dấu riêng</p>
+
+<style>
+  .showcase { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+  .panel-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .panel-label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); font-family: monospace; text-transform: uppercase; }
+
+  .tp {
+    width: 290px;
+    background: rgba(18,14,8,0.85);
+    border: 0.5px solid rgba(215,170,60,0.22);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+  }
+  .tp-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px 8px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+  }
+  .tp-title-label { font-size: 11px; letter-spacing: 0.1em; color: rgba(215,170,60,0.65); font-family: monospace; }
+  .tp-collapse { font-size: 11px; color: rgba(255,255,255,0.35); font-family: monospace; }
+
+  .tp-section-label {
+    font-size: 9px; letter-spacing: 0.12em; font-family: monospace;
+    padding: 4px 12px 3px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.04);
+  }
+
+  .tp-row {
+    display: flex; align-items: center; gap: 7px;
+    padding: 7px 10px 7px 12px; min-height: 40px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.04);
+  }
+  .tp-row.priority-row { }
+  .tp-row.normal-row { }
+  .tp-check {
+    width: 13px; height: 13px; border-radius: 2px;
+    border: 1.5px solid rgba(215,170,60,0.3); flex-shrink: 0;
+  }
+  .tp-check.done { border-color: rgba(215,170,60,0.6); background: rgba(215,170,60,0.2); }
+  .tp-check.normal-check { border-color: rgba(255,255,255,0.2); }
+  .tp-idx { font-size: 10px; color: rgba(255,255,255,0.22); font-family: monospace; width: 18px; text-align: right; flex-shrink: 0; }
+  .tp-time { font-size: 10px; color: rgba(255,255,255,0.30); font-family: monospace; width: 36px; flex-shrink: 0; }
+  .tp-name { font-size: 13px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tp-name.done { text-decoration: line-through; color: rgba(255,255,255,0.32); }
+  .tp-edit { font-size: 11px; color: rgba(255,255,255,0.25); flex-shrink: 0; }
+
+  /* Star badge */
+  .star { font-size: 10px; color: rgba(215,170,60,0.7); flex-shrink: 0; }
+  /* Left accent bar */
+  .accent-bar { width: 2px; height: 24px; border-radius: 1px; flex-shrink: 0; }
+  .accent-bar.gold { background: rgba(215,170,60,0.55); }
+  .accent-bar.dim  { background: rgba(255,255,255,0.10); }
+
+  .tp-footer {
+    border-top: 0.5px solid rgba(255,255,255,0.05);
+    padding: 8px 12px 10px;
+  }
+  .tp-input {
+    width: 100%; box-sizing: border-box;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(215,170,60,0.15);
+    border-radius: 6px;
+    color: rgba(255,255,255,0.42);
+    font-size: 13px; padding: 8px 10px;
+    font-style: italic; font-family: system-ui;
+  }
+
+  /* Drag handle */
+  .drag-handle { font-size: 11px; color: rgba(255,255,255,0.18); flex-shrink: 0; cursor: grab; }
+</style>
+
+<div class="showcase">
+
+  <!-- Option A: 2 sections tách biệt -->
+  <div class="panel-wrap">
+    <div class="panel-label">A — 2 nhóm riêng (Priority / Còn lại)</div>
+    <div class="tp">
+      <div class="tp-header">
+        <span class="tp-title-label">📋 VIỆC HÔM NAY</span>
+        <span class="tp-collapse">thu gọn ↑</span>
+      </div>
+
+      <!-- Section: Priority -->
+      <div class="tp-section-label" style="color:rgba(215,170,60,0.5);">★ ƯU TIÊN</div>
+      <div class="tp-row priority-row">
+        <div class="tp-check done"></div>
+        <span class="tp-idx">01</span>
+        <span class="tp-time">08:00</span>
+        <span class="tp-name done">Viết báo cáo tuần</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row priority-row">
+        <div class="tp-check"></div>
+        <span class="tp-idx">02</span>
+        <span class="tp-time">10:30</span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.85)">Review pull request</span>
+        <span class="tp-edit">›</span>
+      </div>
+
+      <!-- Section: Còn lại -->
+      <div class="tp-section-label" style="color:rgba(255,255,255,0.28);">CÒN LẠI</div>
+      <div class="tp-row normal-row">
+        <div class="tp-check normal-check"></div>
+        <span class="tp-idx">03</span>
+        <span class="tp-time">14:00</span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.65)">Trả lời email</span>
+        <span class="tp-edit" style="opacity:0.6">›</span>
+      </div>
+      <div class="tp-row normal-row">
+        <div class="tp-check normal-check"></div>
+        <span class="tp-idx">04</span>
+        <span class="tp-time"></span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.65)">Đọc tài liệu mới</span>
+        <span class="tp-edit" style="opacity:0.6">›</span>
+      </div>
+      <div class="tp-row normal-row">
+        <div class="tp-check normal-check"></div>
+        <span class="tp-idx">05</span>
+        <span class="tp-time"></span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.65)">Update Notion</span>
+        <span class="tp-edit" style="opacity:0.6">›</span>
+      </div>
+
+      <div class="tp-footer">
+        <input class="tp-input" placeholder="+ Thêm việc hôm nay..." readonly />
+      </div>
+    </div>
+  </div>
+
+  <!-- Option B: Mixed, đánh dấu sao -->
+  <div class="panel-wrap">
+    <div class="panel-label">B — Trộn theo thời gian, sao đánh dấu priority</div>
+    <div class="tp">
+      <div class="tp-header">
+        <span class="tp-title-label">📋 VIỆC HÔM NAY</span>
+        <span class="tp-collapse">thu gọn ↑</span>
+      </div>
+
+      <div class="tp-row">
+        <div class="tp-check done"></div>
+        <span class="star">★</span>
+        <span class="tp-time">08:00</span>
+        <span class="tp-name done">Viết báo cáo tuần</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="tp-check normal-check"></div>
+        <span class="star" style="opacity:0">★</span>
+        <span class="tp-time">09:00</span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.65)">Trả lời email</span>
+        <span class="tp-edit" style="opacity:0.6">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="tp-check"></div>
+        <span class="star">★</span>
+        <span class="tp-time">10:30</span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.85)">Review pull request</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="tp-check normal-check"></div>
+        <span class="star" style="opacity:0">★</span>
+        <span class="tp-time">14:00</span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.65)">Đọc tài liệu mới</span>
+        <span class="tp-edit" style="opacity:0.6">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="tp-check normal-check"></div>
+        <span class="star" style="opacity:0">★</span>
+        <span class="tp-time"></span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.65)">Update Notion</span>
+        <span class="tp-edit" style="opacity:0.6">›</span>
+      </div>
+
+      <div class="tp-footer">
+        <input class="tp-input" placeholder="+ Thêm việc hôm nay..." readonly />
+      </div>
+    </div>
+  </div>
+
+  <!-- Option C: Left accent bar + mixed -->
+  <div class="panel-wrap">
+    <div class="panel-label">C — Accent bar trái, priority nổi hơn</div>
+    <div class="tp">
+      <div class="tp-header">
+        <span class="tp-title-label">📋 VIỆC HÔM NAY</span>
+        <span class="tp-collapse">thu gọn ↑</span>
+      </div>
+
+      <div class="tp-row">
+        <div class="accent-bar gold"></div>
+        <div class="tp-check done"></div>
+        <span class="tp-time">08:00</span>
+        <span class="tp-name done">Viết báo cáo tuần</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="accent-bar dim"></div>
+        <div class="tp-check normal-check"></div>
+        <span class="tp-time">09:00</span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.58)">Trả lời email</span>
+        <span class="tp-edit" style="opacity:0.5">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="accent-bar gold"></div>
+        <div class="tp-check"></div>
+        <span class="tp-time">10:30</span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.88)">Review pull request</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="accent-bar dim"></div>
+        <div class="tp-check normal-check"></div>
+        <span class="tp-time">14:00</span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.58)">Đọc tài liệu mới</span>
+        <span class="tp-edit" style="opacity:0.5">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="accent-bar dim"></div>
+        <div class="tp-check normal-check"></div>
+        <span class="tp-time"></span>
+        <span class="tp-name" style="color:rgba(255,255,255,0.58)">Update Notion</span>
+        <span class="tp-edit" style="opacity:0.5">›</span>
+      </div>
+
+      <div class="tp-footer">
+        <input class="tp-input" placeholder="+ Thêm việc hôm nay..." readonly />
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="options" style="max-width:760px; margin: 0 auto;">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>2 nhóm riêng — Priority trên, Còn lại dưới</h3>
+      <p>Rõ ràng nhất. Priority luôn nhìn thấy đầu tiên. Task thường mờ hơn, tách biệt hẳn</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Trộn theo thời gian + sao ★ đánh dấu priority</h3>
+      <p>Nhìn theo timeline tự nhiên nhất. Sao vàng cho biết task nào là priority trong dòng chảy ngày</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Accent bar trái — vàng = priority, xám = thường</h3>
+      <p>Tinh tế hơn. Màu bar trái là tín hiệu nhanh. Nội dung priority sáng hơn, thường mờ hơn</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,352 @@
+<h2>Icon Mapping — uicons-regular-rounded</h2>
+<p class="subtitle">Thay thế inline SVG stroke + unicode symbols bằng UIcons filled style</p>
+
+<style>
+.icon-grid { display: flex; flex-direction: column; gap: 8px; }
+.icon-row {
+  display: flex; align-items: center; gap: 0;
+  background: rgba(255,255,255,0.03); border-radius: 8px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.icon-cell {
+  padding: 8px 12px; flex: 1;
+  display: flex; align-items: center; gap: 8px;
+}
+.icon-cell.location {
+  flex: 0 0 160px;
+  color: rgba(255,255,255,0.4); font-size: 10px; letter-spacing: 0.5px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.icon-cell.old-icon {
+  flex: 0 0 180px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.icon-cell.new-icon {
+  flex: 0 0 220px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.icon-cell.reason {
+  color: rgba(255,255,255,0.35); font-size: 10px; font-style: italic;
+}
+.row-header {
+  background: rgba(255,255,255,0.06);
+  font-size: 8px; letter-spacing: 1.5px; color: rgba(255,255,255,0.45);
+  padding: 5px 12px; text-transform: uppercase;
+  display: grid; grid-template-columns: 160px 180px 220px 1fr; gap: 0;
+}
+.row-header span { padding: 0 0; }
+
+.icon-label {
+  font-size: 9px; font-family: monospace; letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.55);
+}
+.before-icon {
+  opacity: 0.5; color: rgba(255,255,255,0.7);
+  font-size: 13px; display: flex; align-items: center;
+}
+.after-icon {
+  color: rgba(255,255,255,0.9); display: flex; align-items: center;
+}
+.after-icon svg { width: 15px; height: 15px; fill: currentColor; }
+
+.divider {
+  padding: 4px 12px; background: rgba(215,170,60,0.07);
+  border-top: 1px solid rgba(215,170,60,0.12); border-bottom: 1px solid rgba(215,170,60,0.12);
+  color: rgba(215,170,60,0.6); font-size: 9px; letter-spacing: 2px; font-family: monospace;
+  margin-top: 8px;
+}
+
+.arrow { color: rgba(255,255,255,0.2); font-size: 10px; padding: 0 6px; }
+</style>
+
+<div class="icon-grid">
+
+  <div class="row-header">
+    <span>Vị trí</span>
+    <span>Trước (inline SVG / ký hiệu)</span>
+    <span>Sau (uicons fi-rr-*)</span>
+    <span>Lý do đổi</span>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="divider">SIDEBAR</div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Hôm nay</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </div>
+      <span class="icon-label">stroke SVG sun</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0,12a1,1,0,0,1,1-1H5.079a6.819,6.819,0,0,1,.434-1.6L1.982,7.349a1,1,0,1,1,1-1.731L6.517,7.666A7.083,7.083,0,0,1,7.668,6.521L5.618,2.984a1,1,0,0,1,1.731-1L9.4,5.513A6.9,6.9,0,0,1,11,5.08V1a1,1,0,0,1,2,0V5.08a6.9,6.9,0,0,1,1.6.433l2.047-3.532a1,1,0,0,1,1.731,1l-2.05,3.536a7.164,7.164,0,0,1,1.152,1.144l3.531-2.047a1,1,0,0,1,1,1.731L18.49,9.394a6.947,6.947,0,0,1,.441,1.614L23,11a1,1,0,0,1,0,2H18.922a2,2,0,0,1-1.972-1.711,5.009,5.009,0,0,0-9.9,0A2,2,0,0,1,5.079,13H1A1,1,0,0,1,0,12Zm23.744,4.565a1,1,0,0,0-1.412-.076,2.214,2.214,0,0,1-3.4-.817.978.978,0,0,0-.6-.614,1,1,0,0,0-1.275.609,2.287,2.287,0,0,1-4.129.005.982.982,0,0,0-.6-.615,1,1,0,0,0-1.276.61,2.287,2.287,0,0,1-4.128.005.982.982,0,0,0-.6-.615,1,1,0,0,0-1.276.61,2.2,2.2,0,0,1-3.389.822A1,1,0,0,0,.332,17.978,4.174,4.174,0,0,0,6,17.765a4.313,4.313,0,0,0,6,0,4.312,4.312,0,0,0,6,0,4.174,4.174,0,0,0,5.668.214A1,1,0,0,0,23.744,16.565Zm0,5a1,1,0,0,0-1.412-.076,2.214,2.214,0,0,1-3.4-.817.978.978,0,0,0-.6-.614,1,1,0,0,0-1.275.609,2.287,2.287,0,0,1-4.129,0,.982.982,0,0,0-.6-.615,1,1,0,0,0-1.276.61,2.287,2.287,0,0,1-4.128,0,.982.982,0,0,0-.6-.615,1,1,0,0,0-1.276.61,2.2,2.2,0,0,1-3.389.822A1,1,0,0,0,.332,22.978,4.174,4.174,0,0,0,6,22.765a4.313,4.313,0,0,0,6,0,4.312,4.312,0,0,0,6,0,4.174,4.174,0,0,0,5.668.214A1,1,0,0,0,23.744,21.565Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-sunrise</span>
+    </div>
+    <div class="icon-cell reason">Filled sunrise = cảm giác "bắt đầu ngày" tốt hơn sun tượng trưng</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Lịch sử</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="4" width="18" height="18" rx="3"/><path d="M3 9h18M8 4v5M16 4v5"/>
+        </svg>
+      </div>
+      <span class="icon-label">stroke SVG calendar</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19,2H18V1a1,1,0,0,0-2,0V2H8V1A1,1,0,0,0,6,1V2H5A5.006,5.006,0,0,0,0,7V19a5.006,5.006,0,0,0,5,5H19a5.006,5.006,0,0,0,5-5V7A5.006,5.006,0,0,0,19,2ZM5,4H6V5A1,1,0,0,0,8,5V4h8V5a1,1,0,0,0,2,0V4h1a3,3,0,0,1,3,3v1H2V7A3,3,0,0,1,5,4ZM19,22H5a3,3,0,0,1-3-3V10H22v9A3,3,0,0,1,19,22Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-calendar</span>
+    </div>
+    <div class="icon-cell reason">Filled = consistent với toàn bộ icon set</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Insights</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 20l5-6 4 3 5-8 4 2"/>
+        </svg>
+      </div>
+      <span class="icon-label">stroke SVG line chart</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,0A12,12,0,1,0,24,12,12.013,12.013,0,0,0,12,0Zm5.157,8.191-4.551,9.1a1.5,1.5,0,0,1-2.683.03L7.8,13.3l-1.957.98a1.5,1.5,0,0,1-1.342-2.684l2.829-1.414a1.5,1.5,0,0,1,2.039.677l1.547,3.09,4-8.007a1.5,1.5,0,0,1,2.245,1.248Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-insight</span>
+    </div>
+    <div class="icon-cell reason">Insight icon = target/analytics feel, phù hợp hơn line chart</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Tìm kiếm</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+        </svg>
+      </div>
+      <span class="icon-label">stroke SVG magnifier</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.707,22.293l-5.969-5.969a10.016,10.016,0,1,0-1.414,1.414l5.969,5.969a1,1,0,0,0,1.414-1.414ZM10,18a8,8,0,1,1,8-8A8.009,8.009,0,0,1,10,18Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-search</span>
+    </div>
+    <div class="icon-cell reason">Filled magnifier = cleaner, consistent weight</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Cài đặt</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0"/>
+        </svg>
+      </div>
+      <span class="icon-label">stroke SVG gear (rất phức tạp)</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,8a4,4,0,1,0,4,4A4,4,0,0,0,12,8Zm0,6a2,2,0,1,1,2-2A2,2,0,0,1,12,14Z"/><path d="M21.294,13.9l-.444-.256a9.1,9.1,0,0,0,0-3.29l.444-.256a3,3,0,1,0-3-5.2l-.445.257A8.977,8.977,0,0,0,15,3.513V3a3,3,0,0,0-6,0v.513A8.977,8.977,0,0,0,6.152,5.159L5.705,4.9a3,3,0,0,0-3,5.2l.444.256a9.1,9.1,0,0,0,0,3.29L2.706,13.9a3,3,0,0,0,3,5.2l.445-.257A8.977,8.977,0,0,0,9,20.487V21a3,3,0,0,0,6,0v-.513a8.977,8.977,0,0,0,2.848-1.646l.447.258a3,3,0,0,0,3-5.2Zm-2.548-3.776a7.048,7.048,0,0,1,0,3.75,1,1,0,0,0,.464,1.133l1.084.626a1,1,0,0,1-1,1.733l-1.086-.628a1,1,0,0,0-1.215.165,6.984,6.984,0,0,1-3.243,1.875,1,1,0,0,0-.751.969V21a1,1,0,0,1-2,0V19.748a1,1,0,0,0-.751-.969A6.984,6.984,0,0,1,7.006,16.9a1,1,0,0,0-1.215-.165l-1.084.627a1,1,0,1,1-1-1.732l1.084-.626a1,1,0,0,0,.464-1.133,7.048,7.048,0,0,1,0-3.75A1,1,0,0,0,4.79,8.992L3.706,8.366a1,1,0,0,1,1-1.733l1.086.628A1,1,0,0,0,7.006,7.1a6.984,6.984,0,0,1,3.243-1.875A1,1,0,0,0,11,4.252V3a1,1,0,0,1,2,0V4.252a1,1,0,0,0,.751.969A6.984,6.984,0,0,1,16.994,7.1a1,1,0,0,0,1.215.165l1.084-.627a1,1,0,1,1,1,1.732l-1.084.626A1,1,0,0,0,18.746,10.124Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-settings</span>
+    </div>
+    <div class="icon-cell reason">Filled gear = dày dặn hơn, đồng nhất với bộ icon</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Toggle sidebar</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon" style="gap:8px;">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 12L6 8l4-4"/></svg>
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 12l4-4-4-4"/></svg>
+      </div>
+      <span class="icon-label">stroke chevron L/R</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon" style="gap:6px;">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M8.5,15.5a1,1,0,0,1-.71-.29,1,1,0,0,1,0-1.42L11.38,10,7.79,6.21a1,1,0,0,1,0-1.42,1,1,0,0,1,1.42,0l4.58,4.59a1,1,0,0,1,.21,1.09,1,1,0,0,1-.21.33l-4.58,4.58A1,1,0,0,1,8.5,15.5Z"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M15.5,15.5a1,1,0,0,1-.71-.29L10.21,10.62a1,1,0,0,1-.21-1.09A1,1,0,0,1,10.21,9.2l4.58-4.58a1,1,0,0,1,1.42,1.42L12.62,10l3.59,3.79a1,1,0,0,1,0,1.42A1,1,0,0,1,15.5,15.5Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-angle-small-right / left</span>
+    </div>
+    <div class="icon-cell reason">Small angle = nhẹ hơn, proportional với sidebar 52px</div>
+  </div>
+
+  <!-- TASK PANEL -->
+  <div class="divider">TASK PANEL</div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Header label icon</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon" style="font-size:11px;letter-spacing:1px;">✦</div>
+      <span class="icon-label">unicode ✦ sparkle</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m19 0h-14c-2.757 0-5 2.243-5 5v14c0 2.757 2.243 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.757-2.243-5-5-5zm3 5v1h-14v-4h11c1.654 0 3 1.346 3 3zm-13.828 5.576c.377-.392.997-.41 1.397-.042l.524.483 1.592-1.653c.391-.406 1.04-.409 1.435-.006.378.386.38 1.003.006 1.392l-1.626 1.689-.004.004c-.744.744-2.058.746-2.823-.019l-.457-.42c-.413-.38-.433-1.025-.044-1.429zm-3.172-8.576h1v4h-4v-1c0-1.654 1.346-3 3-3zm-3 17v-11h4v14h-1c-1.654 0-3-1.346-3-3zm20.126-.25-1.626 1.689-.004.004c-.744.744-2.058.746-2.823-.019l-.457-.42c-.413-.38-.433-1.025-.044-1.429.377-.392.997-.41 1.397-.042l.524.483 1.592-1.653c.391-.406 1.04-.409 1.435-.006.378.386.38 1.003.006 1.392zm-7.126-3.75v7h-7v-7h7v-7h7v7z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-tasks</span>
+    </div>
+    <div class="icon-cell reason">Checklist/tasks icon rõ nghĩa hơn sparkle abstract</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Collapse/Expand toggle</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon" style="gap:8px;">
+        <span>↑</span>
+        <span>↓</span>
+      </div>
+      <span class="icon-label">unicode arrows ↑↓</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon" style="gap:6px;">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M18,15.5a1,1,0,0,1-.71-.29l-4.58-4.59a1,1,0,0,0-1.42,0L6.71,15.21a1,1,0,0,1-1.42-1.42L9.88,9.21a3.06,3.06,0,0,1,4.24,0l4.59,4.58a1,1,0,0,1,0,1.42A1,1,0,0,1,18,15.5Z"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M18,8.5a1,1,0,0,0-.71.29L12.71,13.37a1,1,0,0,1-1.42,0L6.71,8.79A1,1,0,0,0,5.29,10.21l4.58,4.58a3.06,3.06,0,0,0,4.24,0l4.58-4.58A1,1,0,0,0,18,8.5Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-angle-small-up / down</span>
+    </div>
+    <div class="icon-cell reason">Consistent với sidebar toggle, không dùng typography</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Task row arrow</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon">▸</div>
+      <span class="icon-label">unicode ▸ triangle</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="12" height="12"><path d="M8.5,15.5a1,1,0,0,1-.71-.29,1,1,0,0,1,0-1.42L11.38,10,7.79,6.21a1,1,0,0,1,0-1.42,1,1,0,0,1,1.42,0l4.58,4.59a1,1,0,0,1,.21,1.09,1,1,0,0,1-.21.33l-4.58,4.58A1,1,0,0,1,8.5,15.5Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-angle-small-right</span>
+    </div>
+    <div class="icon-cell reason">Cùng family với collapse toggle, đồng nhất</div>
+  </div>
+
+  <!-- REFLECTION PANEL -->
+  <div class="divider">REFLECTION PANEL</div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Header label icon</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon" style="font-size:11px;letter-spacing:1px;">✦</div>
+      <span class="icon-label">unicode ✦ sparkle</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m19.5 0h-4c-1.421 0-2.675.675-3.5 1.706-.825-1.032-2.079-1.706-3.5-1.706h-4c-2.481 0-4.5 2.019-4.5 4.5v11c0 1.953 1.258 3.602 3 4.224v3.517c0 .675.816 1.013 1.294.536l1.206-1.206 1.206 1.206c.477.477 1.294.139 1.294-.536v-3.241h.5c1.421 0 2.675-.675 3.5-1.706.825 1.032 2.079 1.706 3.5 1.706h4c2.481 0 4.5-2.019 4.5-4.5v-11c0-2.481-2.019-4.5-4.5-4.5z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-open-notebook</span>
+    </div>
+    <div class="icon-cell reason">Notebook = reflection / ghi chép rõ nghĩa</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">"Bài học" label accent</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon" style="font-size:10px;opacity:0.4;">—</div>
+      <span class="icon-label">không có icon</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m22.827 1.174a3.968 3.968 0 0 0 -3.787-1.055 31.29 31.29 0 0 0 -13.784 7.75 7.757 7.757 0 0 0 -2.247 5.831 7.646 7.646 0 0 0 1.569 4.3l-4.285 4.293a1 1 0 1 0 1.414 1.414l4.284-4.284a7.446 7.446 0 0 0 4.598 1.577 8.394 8.394 0 0 0 5.9-2.545c4.4-4.4 6.883-11.446 7.394-13.525a3.931 3.931 0 0 0 -1.056-3.756z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-feather</span>
+    </div>
+    <div class="icon-cell reason">Feather = writing/learning, gợi cảm giác nhẹ nhàng</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">"Kết thúc ngày" pill</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon" style="font-size:11px;letter-spacing:1px;">✦</div>
+      <span class="icon-label">unicode ✦ sparkle</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-moon</span>
+    </div>
+    <div class="icon-cell reason">Moon = kết thúc ngày, natural & không AI</div>
+  </div>
+
+  <!-- CALENDAR WIDGET -->
+  <div class="divider">CALENDAR WIDGET — WEATHER ICONS</div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Nắng (WMO 0)</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon">⛅</div>
+      <span class="icon-label">unicode emoji</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="15" height="15"><path d="M6.76,4.84l-1.8-1.79L3.55,4.46l1.8,1.8ZM4,10.5H1v2H4ZM13,0H11V3h2ZM20.45,4.46,19.04,3.05l-1.8,1.8,1.4,1.41ZM17.24,19.16l1.79,1.8,1.41-1.41-1.8-1.79ZM20,10.5v2h3v-2Zm-8-5A6,6,0,1,0,18,11.5,6,6,0,0,0,12,5.5Zm0,10a4,4,0,1,1,4-4A4,4,0,0,1,12,15.5ZM11,19.5H13v3H11ZM3.55,18.54,4.96,19.95l1.79-1.8L5.34,16.74Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-sun</span>
+    </div>
+    <div class="icon-cell reason">Filled sun = consistent weight với các icon khác</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Mây một phần (WMO 1-2)</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon">⛅</div>
+      <span class="icon-label">unicode emoji</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="15" height="15"><path d="M22.951,12.671a5.765,5.765,0,0,0-4.019-5.477,8,8,0,0,0-15.9,1.7A6,6,0,0,0,4,21H19A4,4,0,0,0,22.951,12.671ZM19,19H4a4,4,0,0,1-.185-7.99A1,1,0,0,0,4.7,10.1a6,6,0,0,1,11.9-1.2,1,1,0,0,0,.9.8A3.763,3.763,0,0,1,19,17.019Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-cloud-sun</span>
+    </div>
+    <div class="icon-cell reason">Map từ WMO weather codes sang icon tương ứng</div>
+  </div>
+
+  <div class="icon-row">
+    <div class="icon-cell location">Mưa (WMO 51-67)</div>
+    <div class="icon-cell old-icon">
+      <div class="before-icon">🌧</div>
+      <span class="icon-label">unicode emoji</span>
+    </div>
+    <div class="icon-cell new-icon">
+      <div class="after-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="15" height="15"><path d="M22.951,12.671a5.765,5.765,0,0,0-4.019-5.477,8,8,0,0,0-15.9,1.7A6,6,0,0,0,5,21H19A4,4,0,0,0,22.951,12.671ZM19,19H5a4,4,0,0,1-.185-7.99A1,1,0,0,0,5.7,10.1a6,6,0,0,1,11.9-1.2,1,1,0,0,0,.9.8A3.763,3.763,0,0,1,19,17.019Zm-7,5a1,1,0,0,1-1-1V22a1,1,0,0,1,2,0v1A1,1,0,0,1,12,24Zm-4,0a1,1,0,0,1-1-1V22a1,1,0,0,1,2,0v1A1,1,0,0,1,8,24Zm8,0a1,1,0,0,1-1-1V22a1,1,0,0,1,2,0v1A1,1,0,0,1,16,24Z"/></svg>
+      </div>
+      <span class="icon-label">fi-rr-cloud-showers</span>
+    </div>
+    <div class="icon-cell reason">Weather icons từ thư viện = consistent size/weight</div>
+  </div>
+
+</div>
+
+<!-- Integration note -->
+<div style="margin-top:20px;padding:12px 16px;background:rgba(255,255,255,0.04);border-radius:8px;border:1px solid rgba(255,255,255,0.08);">
+  <p style="font-size:10px;color:rgba(255,200,80,0.7);letter-spacing:1px;margin-bottom:8px;">CÁCH TÍCH HỢP VÀO NEXT.JS</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div>
+      <p style="font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:4px;">1. Copy webfont vào public/</p>
+      <code style="font-size:9px;background:rgba(0,0,0,0.4);padding:6px 8px;border-radius:4px;display:block;color:rgba(255,255,255,0.6);font-family:monospace;">public/uicons/<br/>  ├── webfonts/*.woff2<br/>  └── uicons-rr.css</code>
+    </div>
+    <div>
+      <p style="font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:4px;">2. Wrapper component</p>
+      <code style="font-size:9px;background:rgba(0,0,0,0.4);padding:6px 8px;border-radius:4px;display:block;color:rgba(255,255,255,0.6);font-family:monospace;">// components/ui/icon.tsx<br/>&lt;i className="fi-rr-sunrise"<br/>   style={{fontSize:14}}/&gt;</code>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* ─── Tailwind v4 theme mapping ─────────────────────────────────────────── */
+@theme {
+  --color-background:  var(--color-bg);
+  --color-surface:     var(--color-surface);
+  --color-surface-2:   var(--color-surface-2);
+  --color-foreground:  var(--color-fg);
+  --color-muted:       var(--color-fg-muted);
+  --color-accent:      var(--color-accent);
+  --color-success:     var(--color-success);
+  --color-border:      var(--color-border);
+
+  /* Typography */
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", "Fira Code", monospace;
+
+  /* Border radius */
+  --radius-card:  12px;
+  --radius-input: 8px;
+  --radius-tag:   9999px;
+}
+
+/* ─── Base styles ───────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─── Glass overlay tokens — for components floating above video background ─ */
+/* All surfaces use these values; modals/popups override via .modal-content   */
+:root {
+  --glass-bg:          rgba(255, 240, 200, 0.07);
+  --glass-bg-hover:    rgba(255, 240, 200, 0.12);
+  --glass-bg-active:   rgba(255, 240, 200, 0.18);
+  --glass-border:      rgba(255, 255, 255, 0.15);
+  --glass-blur:        8px;
+
+  --glass-text:        rgba(255, 255, 255, 0.92);
+  --glass-text-muted:  rgba(255, 255, 255, 0.55);
+  --glass-text-hint:   rgba(255, 255, 255, 0.35);
+}
+
+/* ─── Theme pack: sunrise-sunset (default) ──────────────────────────────── */
+/* All themes use white-based fg so text reads over video backgrounds         */
+[data-theme="sunrise-sunset"] {
+  --color-bg:        #8bcae0;
+  --color-surface:   rgba(255, 255, 255, 0.10);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-fg:        rgba(255, 255, 255, 0.92);
+  --color-fg-muted:  rgba(255, 255, 255, 0.55);
+  --color-accent:    #2B7EA1;
+  --color-success:   #6abf6e;
+  --color-border:    rgba(255, 255, 255, 0.22);
+
+  --gradient-from:   #5BBDE0;
+  --gradient-to:     #4CAF50;
+}
+
+/* ─── Theme pack: four-seasons ──────────────────────────────────────────── */
+[data-theme="four-seasons"][data-season="spring"] {
+  --color-bg:        #f8bbd0;
+  --color-surface:   rgba(255, 255, 255, 0.10);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-fg:        rgba(255, 255, 255, 0.92);
+  --color-fg-muted:  rgba(255, 255, 255, 0.55);
+  --color-accent:    #c4657a;
+  --color-success:   #6abf6e;
+  --color-border:    rgba(255, 255, 255, 0.22);
+  --gradient-from:   #f8bbd0;
+  --gradient-to:     #c8e6c9;
+}
+
+[data-theme="four-seasons"][data-season="summer"] {
+  --color-bg:        #4dd0e1;
+  --color-surface:   rgba(255, 255, 255, 0.10);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-fg:        rgba(255, 255, 255, 0.92);
+  --color-fg-muted:  rgba(255, 255, 255, 0.55);
+  --color-accent:    #0097a7;
+  --color-success:   #6abf6e;
+  --color-border:    rgba(255, 255, 255, 0.22);
+  --gradient-from:   #4dd0e1;
+  --gradient-to:     #f5deb3;
+}
+
+[data-theme="four-seasons"][data-season="autumn"] {
+  --color-bg:        #ffb74d;
+  --color-surface:   rgba(255, 255, 255, 0.10);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-fg:        rgba(255, 255, 255, 0.92);
+  --color-fg-muted:  rgba(255, 255, 255, 0.55);
+  --color-accent:    #c4732a;
+  --color-success:   #6abf6e;
+  --color-border:    rgba(255, 255, 255, 0.22);
+  --gradient-from:   #ffb74d;
+  --gradient-to:     #bf360c;
+}
+
+[data-theme="four-seasons"][data-season="winter"] {
+  --color-bg:        #b3d4f5;
+  --color-surface:   rgba(255, 255, 255, 0.10);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-fg:        rgba(255, 255, 255, 0.92);
+  --color-fg-muted:  rgba(255, 255, 255, 0.55);
+  --color-accent:    #4a78b0;
+  --color-success:   #6abf6e;
+  --color-border:    rgba(255, 255, 255, 0.22);
+  --gradient-from:   #b3d4f5;
+  --gradient-to:     #e8eaf6;
+}
+
+/* ─── Theme pack: landscape ─────────────────────────────────────────────── */
+[data-theme="landscape"][data-variant="forest"] {
+  --color-bg:        #4caf50;
+  --color-surface:   rgba(255, 255, 255, 0.10);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-fg:        rgba(255, 255, 255, 0.92);
+  --color-fg-muted:  rgba(255, 255, 255, 0.55);
+  --color-accent:    #3a7a3a;
+  --color-success:   #6abf6e;
+  --color-border:    rgba(255, 255, 255, 0.22);
+  --gradient-from:   #4caf50;
+  --gradient-to:     #8d6e63;
+}
+
+[data-theme="landscape"][data-variant="sea"] {
+  --color-bg:        #4dd0e1;
+  --color-surface:   rgba(255, 255, 255, 0.10);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-fg:        rgba(255, 255, 255, 0.92);
+  --color-fg-muted:  rgba(255, 255, 255, 0.55);
+  --color-accent:    #0097a7;
+  --color-success:   #6abf6e;
+  --color-border:    rgba(255, 255, 255, 0.22);
+  --gradient-from:   #4dd0e1;
+  --gradient-to:     #f5f5dc;
+}
+
+[data-theme="landscape"][data-variant="mountain"] {
+  --color-bg:        #90a4ae;
+  --color-surface:   rgba(255, 255, 255, 0.10);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-fg:        rgba(255, 255, 255, 0.92);
+  --color-fg-muted:  rgba(255, 255, 255, 0.55);
+  --color-accent:    #546e7a;
+  --color-success:   #6abf6e;
+  --color-border:    rgba(255, 255, 255, 0.22);
+  --gradient-from:   #90a4ae;
+  --gradient-to:     #e8f5e9;
+}
+
+[data-theme="landscape"][data-variant="desert"] {
+  --color-bg:        #e2813a;
+  --color-surface:   rgba(255, 255, 255, 0.10);
+  --color-surface-2: rgba(255, 255, 255, 0.06);
+  --color-fg:        rgba(255, 255, 255, 0.92);
+  --color-fg-muted:  rgba(255, 255, 255, 0.55);
+  --color-accent:    #b07040;
+  --color-success:   #6abf6e;
+  --color-border:    rgba(255, 255, 255, 0.22);
+  --gradient-from:   #e2813a;
+  --gradient-to:     #c8b560;
+}
+
+/* ─── Glassmorphism card helper ─────────────────────────────────────────── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--radius-card);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  color: var(--glass-text);
+}
+
+/* ─── Modal / popup context — overrides color vars for light-bg surfaces ── */
+/* Add this class to any component with a near-opaque white background        */
+.modal-content {
+  --color-fg:        #1a1a1a;
+  --color-fg-muted:  rgba(0, 0, 0, 0.45);
+  /* Glass vars also flipped dark so nested glass components (TimePicker etc) read correctly */
+  --glass-text:      rgba(0, 0, 0, 0.85);
+  --glass-text-muted: rgba(0, 0, 0, 0.32);
+  --glass-text-hint:  rgba(0, 0, 0, 0.20);
+  color: #1a1a1a;
+}
+
+/* ─── Typography utilities ──────────────────────────────────────────────── */
+.text-shadow-soft {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.text-shadow-body {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* ─── Scroll utilities ──────────────────────────────────────────────────── */
+.scroll-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scroll-hidden::-webkit-scrollbar {
+  display: none;
+}

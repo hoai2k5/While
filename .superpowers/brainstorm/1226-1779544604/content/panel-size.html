@@ -1,0 +1,270 @@
+<h2>TaskPanel — Chọn kích thước</h2>
+<p class="subtitle">So sánh 3 mức độ: Compact (hiện tại) · Medium · Comfortable</p>
+
+<style>
+  .panel-showcase {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .panel-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.45);
+    font-family: monospace;
+    text-transform: uppercase;
+  }
+  /* Panel shell */
+  .tp {
+    background: rgba(18,14,8,0.80);
+    backdrop-filter: blur(14px);
+    border: 0.5px solid rgba(215,170,60,0.22);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+  }
+  /* Header */
+  .tp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+  }
+  .tp-header-label {
+    color: rgba(215,170,60,0.65);
+    font-family: monospace;
+    letter-spacing: 0.1em;
+  }
+  .tp-header-btn {
+    color: rgba(255,255,255,0.35);
+    font-family: monospace;
+  }
+  /* Row */
+  .tp-row {
+    display: flex;
+    align-items: center;
+    border-bottom: 0.5px solid rgba(255,255,255,0.05);
+  }
+  .tp-check {
+    border-radius: 2px;
+    border: 1.5px solid rgba(215,170,60,0.3);
+    flex-shrink: 0;
+  }
+  .tp-check.done {
+    border-color: rgba(215,170,60,0.6);
+    background: rgba(215,170,60,0.2);
+  }
+  .tp-idx { color: rgba(255,255,255,0.22); font-family: monospace; flex-shrink: 0; text-align: right; }
+  .tp-time { color: rgba(255,255,255,0.30); font-family: monospace; flex-shrink: 0; }
+  .tp-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tp-title.done { text-decoration: line-through; color: rgba(255,255,255,0.32); }
+  .tp-edit { color: rgba(255,255,255,0.25); flex-shrink: 0; }
+  /* Empty */
+  .tp-empty .tp-check { border-color: rgba(255,255,255,0.10); }
+  .tp-empty .tp-title { color: rgba(255,255,255,0.18); font-style: italic; }
+  /* Footer */
+  .tp-footer { border-top: 0.5px solid rgba(255,255,255,0.06); }
+  .tp-input {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(215,170,60,0.15);
+    border-radius: 6px;
+    color: rgba(255,255,255,0.45);
+    font-style: italic;
+  }
+  /* Badge */
+  .tp-badge {
+    display: inline-block;
+    border-radius: 4px;
+    background: rgba(215,170,60,0.15);
+    color: rgba(215,170,60,0.75);
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── A: Compact (current) 240px ── */
+  .tp-a { width: 240px; }
+  .tp-a .tp-header { padding: 8px 10px 6px; }
+  .tp-a .tp-header-label { font-size: 10px; }
+  .tp-a .tp-header-btn { font-size: 10px; }
+  .tp-a .tp-row { gap: 6px; padding: 5px 8px 5px 10px; min-height: 34px; }
+  .tp-a .tp-check { width: 11px; height: 11px; }
+  .tp-a .tp-idx { font-size: 9px; width: 16px; }
+  .tp-a .tp-time { font-size: 9px; width: 32px; }
+  .tp-a .tp-title { font-size: 12px; color: rgba(255,255,255,0.82); }
+  .tp-a .tp-edit { font-size: 10px; }
+  .tp-a .tp-footer { padding: 6px 10px 9px; }
+  .tp-a .tp-input { font-size: 12px; padding: 7px 10px; width: 100%; box-sizing: border-box; }
+  .tp-a .tp-badge { padding: 1px 5px; }
+
+  /* ── B: Medium 290px ── */
+  .tp-b { width: 290px; }
+  .tp-b .tp-header { padding: 10px 12px 8px; }
+  .tp-b .tp-header-label { font-size: 11px; }
+  .tp-b .tp-header-btn { font-size: 11px; }
+  .tp-b .tp-row { gap: 7px; padding: 7px 10px 7px 12px; min-height: 40px; }
+  .tp-b .tp-check { width: 13px; height: 13px; }
+  .tp-b .tp-idx { font-size: 10px; width: 18px; }
+  .tp-b .tp-time { font-size: 10px; width: 36px; }
+  .tp-b .tp-title { font-size: 13px; color: rgba(255,255,255,0.85); }
+  .tp-b .tp-edit { font-size: 11px; }
+  .tp-b .tp-footer { padding: 8px 12px 10px; }
+  .tp-b .tp-input { font-size: 13px; padding: 8px 10px; width: 100%; box-sizing: border-box; }
+  .tp-b .tp-badge { padding: 2px 6px; font-size: 10px; }
+
+  /* ── C: Comfortable 340px ── */
+  .tp-c { width: 340px; }
+  .tp-c .tp-header { padding: 12px 14px 10px; }
+  .tp-c .tp-header-label { font-size: 12px; }
+  .tp-c .tp-header-btn { font-size: 11px; }
+  .tp-c .tp-row { gap: 8px; padding: 9px 12px 9px 14px; min-height: 46px; }
+  .tp-c .tp-check { width: 15px; height: 15px; border-radius: 3px; }
+  .tp-c .tp-idx { font-size: 10px; width: 20px; }
+  .tp-c .tp-time { font-size: 10px; width: 40px; }
+  .tp-c .tp-title { font-size: 14px; color: rgba(255,255,255,0.87); }
+  .tp-c .tp-edit { font-size: 12px; }
+  .tp-c .tp-footer { padding: 10px 14px 12px; }
+  .tp-c .tp-input { font-size: 13px; padding: 9px 12px; width: 100%; box-sizing: border-box; }
+  .tp-c .tp-badge { padding: 2px 7px; font-size: 10px; }
+</style>
+
+<div class="panel-showcase">
+
+  <!-- A: Compact -->
+  <div class="panel-wrap">
+    <div class="panel-label">A — Compact (hiện tại)</div>
+    <div class="tp tp-a">
+      <div class="tp-header">
+        <span class="tp-header-label">📋 VIỆC HÔM NAY</span>
+        <span class="tp-header-btn">thu gọn ↑</span>
+      </div>
+      <div class="tp-row">
+        <div class="tp-check done"></div>
+        <span class="tp-idx">01</span>
+        <span class="tp-time">08:00</span>
+        <span class="tp-title done">Viết báo cáo tuần</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="tp-check"></div>
+        <span class="tp-idx">02</span>
+        <span class="tp-time">10:30</span>
+        <span class="tp-title">Review pull request</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row tp-empty">
+        <div class="tp-check"></div>
+        <span class="tp-idx">03</span>
+        <span class="tp-time"></span>
+        <span class="tp-title">Chưa có việc...</span>
+        <span class="tp-edit"></span>
+      </div>
+      <div class="tp-footer">
+        <input class="tp-input" placeholder="+ Thêm việc hôm nay..." readonly />
+      </div>
+    </div>
+  </div>
+
+  <!-- B: Medium -->
+  <div class="panel-wrap">
+    <div class="panel-label">B — Medium <span class="tp-badge">Đề xuất</span></div>
+    <div class="tp tp-b">
+      <div class="tp-header">
+        <span class="tp-header-label">📋 VIỆC HÔM NAY</span>
+        <span class="tp-header-btn">thu gọn ↑</span>
+      </div>
+      <div class="tp-row">
+        <div class="tp-check done"></div>
+        <span class="tp-idx">01</span>
+        <span class="tp-time">08:00</span>
+        <span class="tp-title done">Viết báo cáo tuần</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="tp-check"></div>
+        <span class="tp-idx">02</span>
+        <span class="tp-time">10:30</span>
+        <span class="tp-title">Review pull request</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row tp-empty">
+        <div class="tp-check"></div>
+        <span class="tp-idx">03</span>
+        <span class="tp-time"></span>
+        <span class="tp-title">Chưa có việc...</span>
+        <span class="tp-edit"></span>
+      </div>
+      <div class="tp-footer">
+        <input class="tp-input" placeholder="+ Thêm việc hôm nay..." readonly />
+      </div>
+    </div>
+  </div>
+
+  <!-- C: Comfortable -->
+  <div class="panel-wrap">
+    <div class="panel-label">C — Comfortable</div>
+    <div class="tp tp-c">
+      <div class="tp-header">
+        <span class="tp-header-label">📋 VIỆC HÔM NAY</span>
+        <span class="tp-header-btn">thu gọn ↑</span>
+      </div>
+      <div class="tp-row">
+        <div class="tp-check done"></div>
+        <span class="tp-idx">01</span>
+        <span class="tp-time">08:00</span>
+        <span class="tp-title done">Viết báo cáo tuần</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row">
+        <div class="tp-check"></div>
+        <span class="tp-idx">02</span>
+        <span class="tp-time">10:30</span>
+        <span class="tp-title">Review pull request</span>
+        <span class="tp-edit">›</span>
+      </div>
+      <div class="tp-row tp-empty">
+        <div class="tp-check"></div>
+        <span class="tp-idx">03</span>
+        <span class="tp-time"></span>
+        <span class="tp-title">Chưa có việc...</span>
+        <span class="tp-edit"></span>
+      </div>
+      <div class="tp-footer">
+        <input class="tp-input" placeholder="+ Thêm việc hôm nay..." readonly />
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="options" style="max-width: 700px; margin: 0 auto;">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Compact — 240px (hiện tại)</h3>
+      <p>Nhỏ gọn, chiếm ít không gian màn hình nhất. Font 12px, row 34px</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Medium — 290px <span style="color:rgba(215,170,60,0.7);font-size:11px">★ Đề xuất</span></h3>
+      <p>Cân bằng giữa dễ đọc và tiết kiệm không gian. Font 13px, row 40px</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Comfortable — 340px</h3>
+      <p>Thoải mái nhất, dễ click. Font 14px, row 46px. Chiếm nhiều góc màn hình hơn</p>
+    </div>
+  </div>
+</div>

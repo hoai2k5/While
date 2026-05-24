@@ -1,0 +1,204 @@
+<h2>Thiết kế TaskPanel v2 — Xem toàn bộ</h2>
+<p class="subtitle">290px · Tất cả task · Timeline + ★ · Drag-and-drop tự do</p>
+
+<style>
+  .showcase { display: flex; gap: 32px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin: 24px 0; }
+
+  .panel-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .panel-label { font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); font-family: monospace; text-transform: uppercase; }
+
+  .tp {
+    width: 290px;
+    background: rgba(18,14,8,0.88);
+    border: 0.5px solid rgba(215,170,60,0.22);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+  }
+  .tp-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px 8px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+  }
+  .tp-left { display: flex; align-items: center; gap: 6px; }
+  .tp-icon { font-size: 13px; }
+  .tp-title-label { font-size: 11px; letter-spacing: 0.1em; color: rgba(215,170,60,0.65); font-family: monospace; }
+  .tp-count { font-size: 10px; color: rgba(255,255,255,0.3); font-family: monospace; background: rgba(255,255,255,0.06); border-radius: 8px; padding: 1px 6px; }
+  .tp-collapse { font-size: 11px; color: rgba(255,255,255,0.35); font-family: monospace; }
+
+  .tp-body { max-height: 55vh; overflow-y: auto; }
+
+  .tp-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 10px 7px 8px; min-height: 40px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.04);
+    transition: background 0.1s;
+  }
+  .tp-row:hover { background: rgba(255,255,255,0.03); }
+  .tp-row.dragging { background: rgba(215,170,60,0.06); border: 0.5px dashed rgba(215,170,60,0.25); border-radius: 6px; }
+
+  .drag-handle {
+    font-size: 11px; color: rgba(255,255,255,0.14); flex-shrink: 0;
+    cursor: grab; padding: 0 2px; letter-spacing: -1px;
+  }
+  .tp-row:hover .drag-handle { color: rgba(255,255,255,0.3); }
+
+  .tp-check {
+    width: 13px; height: 13px; border-radius: 2px;
+    border: 1.5px solid rgba(215,170,60,0.3); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tp-check.done { border-color: rgba(215,170,60,0.6); background: rgba(215,170,60,0.18); }
+  .tp-check.normal { border-color: rgba(255,255,255,0.18); }
+
+  .star { font-size: 10px; color: rgba(215,170,60,0.65); flex-shrink: 0; width: 12px; text-align: center; }
+  .star.hidden { opacity: 0; }
+
+  .tp-time { font-size: 10px; color: rgba(255,255,255,0.30); font-family: monospace; width: 34px; flex-shrink: 0; }
+  .tp-name { font-size: 13px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tp-name.priority-text { color: rgba(255,255,255,0.88); }
+  .tp-name.normal-text { color: rgba(255,255,255,0.60); }
+  .tp-name.done-text { text-decoration: line-through; color: rgba(255,255,255,0.30); }
+
+  .tp-edit { font-size: 11px; color: rgba(255,255,255,0.22); flex-shrink: 0; }
+
+  .tp-footer { border-top: 0.5px solid rgba(255,255,255,0.05); padding: 8px 12px 10px; }
+  .tp-cb-row { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; font-size: 10px; font-family: monospace; color: rgba(215,170,60,0.50); }
+  .tp-input {
+    width: 100%; box-sizing: border-box;
+    background: rgba(255,255,255,0.04); border: 0.5px solid rgba(215,170,60,0.15);
+    border-radius: 6px; color: rgba(255,255,255,0.42);
+    font-size: 13px; padding: 8px 10px; font-style: italic; font-family: system-ui;
+  }
+
+  /* Pill state */
+  .pill {
+    width: fit-content;
+    background: rgba(18,14,8,0.75);
+    border: 0.5px solid rgba(215,170,60,0.25);
+    border-radius: 20px; padding: 7px 16px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-family: monospace; color: rgba(255,255,255,0.72);
+    letter-spacing: 0.04em;
+  }
+  .pill-icon { color: rgba(215,170,60,0.65); }
+
+  /* Callout notes */
+  .notes { width: 290px; }
+  .note {
+    font-size: 11px; color: rgba(255,255,255,0.82);
+    padding: 6px 10px; border-left: 2px solid rgba(215,170,60,0.6);
+    margin-bottom: 6px; line-height: 1.6;
+    background: rgba(10,8,4,0.70); border-radius: 0 6px 6px 0;
+    backdrop-filter: blur(4px);
+  }
+  .note strong { color: rgba(215,170,60,0.95); font-weight: 600; }
+</style>
+
+<div class="showcase">
+
+  <!-- Expanded panel -->
+  <div class="panel-wrap">
+    <div class="panel-label">Trạng thái mở</div>
+    <div class="tp">
+      <div class="tp-header">
+        <div class="tp-left">
+          <span class="tp-title-label">VIỆC HÔM NAY</span>
+          <span class="tp-count">2 / 5</span>
+        </div>
+        <span class="tp-collapse">thu gọn ↑</span>
+      </div>
+
+      <div class="tp-body">
+        <!-- done priority -->
+        <div class="tp-row">
+          <span class="drag-handle">⠿</span>
+          <div class="tp-check done"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="rgba(215,170,60,0.9)" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <span class="star">★</span>
+          <span class="tp-time">08:00</span>
+          <span class="tp-name done-text">Viết báo cáo tuần</span>
+          <span class="tp-edit">›</span>
+        </div>
+        <!-- done normal -->
+        <div class="tp-row">
+          <span class="drag-handle">⠿</span>
+          <div class="tp-check done"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="rgba(215,170,60,0.9)" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <span class="star hidden">★</span>
+          <span class="tp-time">09:00</span>
+          <span class="tp-name done-text">Trả lời email</span>
+          <span class="tp-edit">›</span>
+        </div>
+        <!-- active priority — đang kéo giả lập -->
+        <div class="tp-row dragging">
+          <span class="drag-handle" style="color:rgba(215,170,60,0.4)">⠿</span>
+          <div class="tp-check" style="border-color:rgba(215,170,60,0.35)"></div>
+          <span class="star">★</span>
+          <span class="tp-time">10:30</span>
+          <span class="tp-name priority-text">Review pull request</span>
+          <span class="tp-edit">›</span>
+        </div>
+        <!-- active normal -->
+        <div class="tp-row">
+          <span class="drag-handle">⠿</span>
+          <div class="tp-check normal"></div>
+          <span class="star hidden">★</span>
+          <span class="tp-time">14:00</span>
+          <span class="tp-name normal-text">Đọc tài liệu mới</span>
+          <span class="tp-edit" style="opacity:0.55">›</span>
+        </div>
+        <!-- active normal no time -->
+        <div class="tp-row">
+          <span class="drag-handle">⠿</span>
+          <div class="tp-check normal"></div>
+          <span class="star hidden">★</span>
+          <span class="tp-time"></span>
+          <span class="tp-name normal-text">Update Notion</span>
+          <span class="tp-edit" style="opacity:0.55">›</span>
+        </div>
+      </div>
+
+      <div class="tp-footer">
+        <div class="tp-cb-row">
+          <input type="checkbox" style="width:11px;height:11px;accent-color:rgba(215,170,60,0.8)" />
+          Thêm vào ưu tiên hôm nay
+        </div>
+        <input class="tp-input" placeholder="+ Thêm việc hôm nay..." readonly />
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsed pill -->
+  <div class="panel-wrap" style="justify-content:flex-end;height:100%;padding-top:260px;">
+    <div class="panel-label">Thu gọn → pill</div>
+    <div class="pill">
+      <span class="pill-icon">📋</span>
+      <span>2 / 5 &nbsp; ★ 2 &nbsp; mở ↓</span>
+    </div>
+    <div style="margin-top:20px" class="notes">
+      <div class="note"><strong>Sort:</strong> Sắp xếp mặc định theo <code>sortOrder</code>. Kéo thả thay đổi thứ tự ngay lập tức (optimistic) + gọi <code>reorderTasksAction</code>.</div>
+      <div class="note"><strong>★ Priority:</strong> Không tách section riêng — hiện inline theo thứ tự người dùng. Sao vàng là tín hiệu duy nhất.</div>
+      <div class="note"><strong>Pill:</strong> Hiện <code>done/total</code> + <code>★ priority count</code> — đủ thông tin khi panel thu gọn.</div>
+      <div class="note"><strong>Max-height:</strong> <code>55vh</code> + scroll khi nhiều task — panel không vượt quá nửa màn hình.</div>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="text-align:center;margin-top:8px;">Row đang highlight (dashed border) = đang kéo. Handle ⠿ xuất hiện rõ hơn khi hover.</p>
+
+<div class="options" style="max-width:680px;margin:16px auto 0;">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content">
+      <h3>Duyệt thiết kế này</h3>
+      <p>Tiến sang viết spec + implementation plan</p>
+    </div>
+  </div>
+  <div class="option" data-choice="revise" onclick="toggleSelect(this)">
+    <div class="letter">↩</div>
+    <div class="content">
+      <h3>Muốn chỉnh sửa</h3>
+      <p>Cho tôi biết cần thay đổi gì qua terminal</p>
+    </div>
+  </div>
+</div>

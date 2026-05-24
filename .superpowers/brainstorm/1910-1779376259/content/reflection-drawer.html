@@ -1,0 +1,31 @@
+<h2>ReflectionPanel — Inline editing + Drawer?</h2>
+<p class="subtitle">Panel mới có textarea/input inline. "Kết thúc ngày ✦" button — mở drawer hay tự xử lý?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Inline editing + Drawer vẫn còn</h3>
+      <p>Panel có textarea/input inline (auto-save onBlur). "Kết thúc ngày ✦" vẫn mở <code>ReflectionDrawer</code> cho ceremony đầy đủ: check unfinished tasks, tomorrow planner, confirm kết thúc ngày. Drawer giữ nguyên hoàn toàn.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Inline editing only — Xóa drawer</h3>
+      <p>Mọi thứ trong panel. "Kết thúc ngày ✦" submit inline, không cần drawer. Đơn giản hơn, nhưng mất phần tomorrow planner và unfinished tasks check hiện có.</p>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:20px;padding:12px 16px;background:rgba(255,255,255,0.04);border-radius:8px;border:1px solid rgba(255,255,255,0.08);">
+  <p style="font-size:11px;color:rgba(255,255,255,0.55);margin:0 0 8px;">Context: <code>ReflectionDrawer</code> hiện tại xử lý:</p>
+  <ul style="margin:0;padding-left:14px;font-size:11px;color:rgba(255,255,255,0.50);line-height:1.8;">
+    <li>Bài học textarea (auto-save)</li>
+    <li>Biết ơn 3 ô (auto-save)</li>
+    <li>Ghi chú / Tomorrow planner</li>
+    <li><strong style="color:rgba(255,200,80,0.7);">Carry-over modal</strong> — check unfinished tasks, chuyển sang ngày mai</li>
+    <li><strong style="color:rgba(255,200,80,0.7);">Confirmation</strong> — "Kết thúc ngày" với streak update</li>
+  </ul>
+  <p style="font-size:11px;color:rgba(255,255,255,0.40);margin:8px 0 0;font-style:italic;">Option A giữ nguyên phần ceremony phức tạp này. Option B phải reimplment hoặc bỏ nó.</p>
+</div>

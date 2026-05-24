@@ -1,0 +1,322 @@
+<h2>Task Fixes — Thiết kế tổng hợp</h2>
+<p class="subtitle">4 issues · 1 batch</p>
+
+<style>
+/* ── Panel mockup ── */
+.tp {
+  width: 290px; background: rgba(18,14,8,0.88);
+  border: 0.5px solid rgba(215,170,60,0.22); border-radius: 10px;
+  overflow: hidden; font-family: system-ui, sans-serif;
+}
+.tp-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 12px 8px; border-bottom: 0.5px solid rgba(255,255,255,0.07);
+}
+.tp-title { font-size: 11px; letter-spacing: 0.1em; color: rgba(215,170,60,0.65); font-family: monospace; }
+.tp-count { font-size: 10px; color: rgba(255,255,255,0.3); font-family: monospace; background: rgba(255,255,255,0.06); border-radius: 8px; padding: 1px 6px; }
+.tp-collapse { font-size: 11px; color: rgba(255,255,255,0.35); font-family: monospace; }
+
+.tp-body { position: relative; max-height: 180px; overflow-y: auto; }
+/* ★ Issue 3: gradient fade */
+.tp-body::after {
+  content: ''; position: sticky; bottom: 0; left: 0; right: 0;
+  display: block; height: 24px;
+  background: linear-gradient(to bottom, transparent, rgba(18,14,8,0.75));
+  pointer-events: none;
+}
+
+.tp-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 10px 7px 8px; min-height: 40px;
+  border-bottom: 0.5px solid rgba(255,255,255,0.04);
+}
+.tp-row:hover { background: rgba(255,255,255,0.03); }
+.drag-handle { font-size: 11px; color: rgba(255,255,255,0.14); flex-shrink: 0; padding: 0 2px; letter-spacing: -1px; }
+.tp-check {
+  width: 13px; height: 13px; border-radius: 2px; flex-shrink: 0;
+  border: 1.5px solid rgba(215,170,60,0.3); display: flex; align-items: center; justify-content: center;
+}
+.tp-check.done { border-color: rgba(215,170,60,0.6); background: rgba(215,170,60,0.18); }
+.tp-check.normal { border-color: rgba(255,255,255,0.18); }
+
+/* ★ Issue 2: star clickable */
+.star {
+  font-size: 10px; flex-shrink: 0; width: 12px; text-align: center;
+  color: rgba(215,170,60,0.65); cursor: pointer;
+  transition: transform 0.15s, color 0.15s;
+}
+.star:hover { transform: scale(1.3); color: rgba(215,170,60,1); }
+.star.hidden { opacity: 0.12; color: rgba(255,255,255,0.3); cursor: pointer; }
+.star.hidden:hover { opacity: 0.6; color: rgba(215,170,60,0.7); transform: scale(1.2); }
+.star-blocked { font-size: 9px; color: rgba(215,170,60,0.70); font-family: monospace; padding: 2px 6px; background: rgba(215,170,60,0.10); border-radius: 4px; white-space: nowrap; }
+
+.tp-time { font-size: 10px; color: rgba(255,255,255,0.30); font-family: monospace; width: 34px; flex-shrink: 0; }
+.tp-name { font-size: 13px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-name.priority-text { color: rgba(255,255,255,0.88); }
+.tp-name.normal-text { color: rgba(255,255,255,0.60); }
+.tp-name.done-text { text-decoration: line-through; color: rgba(255,255,255,0.30); }
+.tp-edit { font-size: 11px; color: rgba(255,255,255,0.22); flex-shrink: 0; }
+
+.tp-footer { border-top: 0.5px solid rgba(255,255,255,0.05); padding: 8px 12px 10px; }
+.tp-input {
+  width: 100%; box-sizing: border-box;
+  background: rgba(255,255,255,0.04); border: 0.5px solid rgba(215,170,60,0.15);
+  border-radius: 6px; color: rgba(255,255,255,0.42);
+  font-size: 13px; padding: 8px 10px; font-style: italic; font-family: system-ui;
+}
+
+/* ── Modal mockup ── */
+.modal-mock {
+  background: rgba(255,255,255,0.93); border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.10); box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+  overflow: hidden; width: 100%; font-family: system-ui, sans-serif;
+}
+.modal-header {
+  padding: 14px 18px 10px; border-bottom: 1px solid rgba(0,0,0,0.07);
+  font-size: 10px; letter-spacing: 0.08em; color: rgba(0,0,0,0.40);
+  font-family: monospace; text-transform: uppercase;
+  display: flex; justify-content: space-between;
+}
+.modal-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.field-label { font-family: monospace; font-size: 10px; color: rgba(0,0,0,0.40); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; display: block; }
+.field-line { border-bottom: 1px solid rgba(0,0,0,0.12); font-size: 14px; color: rgba(0,0,0,0.80); padding: 4px 0; }
+
+/* chips */
+.chip-wrap {
+  border-bottom: 1px solid rgba(0,0,0,0.12); padding-bottom: 6px;
+  display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 30px;
+}
+.chip { background: rgba(0,0,0,0.06); border-radius: 20px; padding: 2px 9px; font-size: 12px; color: rgba(0,0,0,0.65); display: flex; align-items: center; gap: 4px; }
+.chip-x { font-size: 10px; color: rgba(0,0,0,0.35); }
+.chip-input { border: none; background: transparent; font-size: 12px; color: rgba(0,0,0,0.70); outline: none; min-width: 80px; padding: 2px 0; }
+.chip-input::placeholder { color: rgba(0,0,0,0.28); }
+.chip-autocomplete {
+  background: white; border: 1px solid rgba(0,0,0,0.10); border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10); margin-top: 2px; overflow: hidden;
+}
+.chip-suggest { padding: 6px 10px; font-size: 12px; color: rgba(0,0,0,0.65); cursor: pointer; }
+.chip-suggest:hover, .chip-suggest.hi { background: rgba(0,0,0,0.05); }
+
+/* subtask add row */
+.sub-add-row { display: flex; align-items: center; gap: 6px; padding-top: 4px; }
+.sub-add-input { flex: 1; border: none; border-bottom: 1px solid rgba(0,0,0,0.12); background: transparent; font-size: 13px; outline: none; padding: 3px 0; color: rgba(0,0,0,0.70); }
+.sub-add-input::placeholder { color: rgba(0,0,0,0.28); }
+.sub-add-btn { width: 24px; height: 24px; border-radius: 6px; background: rgba(0,0,0,0.07); border: none; font-size: 14px; color: rgba(0,0,0,0.50); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.sub-add-btn:hover { background: rgba(0,0,0,0.12); }
+
+/* time row */
+.time-toggle-btn {
+  font-size: 12px; color: rgba(0,0,0,0.40); background: none; border: none;
+  cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0;
+}
+.time-toggle-btn:hover { color: rgba(0,0,0,0.70); }
+.time-expanded { background: rgba(0,0,0,0.03); border-radius: 8px; padding: 8px 10px; border: 1px solid rgba(0,0,0,0.07); }
+.time-row { display: flex; gap: 8px; align-items: center; }
+.time-input { border: 1px solid rgba(0,0,0,0.12); border-radius: 6px; padding: 4px 8px; font-family: monospace; font-size: 13px; color: rgba(0,0,0,0.75); background: white; width: 64px; }
+</style>
+
+<!-- ══════════════════════ ISSUE 1 ══════════════════════ -->
+<div class="section">
+  <h3>Issue 1 — Drag persist (bug fix)</h3>
+  <p class="subtitle">Query đang sort <code>priority</code> trước → reset thứ tự sau reload</p>
+
+  <div style="display:flex;gap:12px;max-width:700px;margin:0 auto">
+    <div class="mockup" style="flex:1">
+      <div class="mockup-header" style="color:#e05">❌ Hiện tại (bị reset)</div>
+      <div class="mockup-body">
+        <code style="font-size:11px;line-height:1.8;color:rgba(0,0,0,0.65)">
+          .orderBy(<br>
+          &nbsp;&nbsp;<span style="background:rgba(220,50,50,0.10);border-radius:3px;padding:0 3px">asc(tasks.priority),</span> ← sai<br>
+          &nbsp;&nbsp;asc(tasks.sortOrder),<br>
+          &nbsp;&nbsp;asc(tasks.createdAt)<br>
+          )
+        </code>
+      </div>
+    </div>
+    <div class="mockup" style="flex:1">
+      <div class="mockup-header" style="color:#2a7">✅ Sau fix</div>
+      <div class="mockup-body">
+        <code style="font-size:11px;line-height:1.8;color:rgba(0,0,0,0.65)">
+          .orderBy(<br>
+          &nbsp;&nbsp;asc(tasks.sortOrder),<br>
+          &nbsp;&nbsp;asc(tasks.createdAt)<br>
+          )
+        </code>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:12px;color:rgba(0,0,0,0.45);margin-top:8px">Sau fix: thứ tự drag được giữ nguyên sau reload. Priority ★ chỉ để nhận diện, không ảnh hưởng thứ tự.</p>
+</div>
+
+<!-- ══════════════════════ ISSUE 2 ══════════════════════ -->
+<div class="section">
+  <h3>Issue 2 — Priority toggle inline (★ clickable)</h3>
+
+  <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap">
+
+    <!-- Normal → click star → becomes priority -->
+    <div class="panel-wrap" style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="panel-label" style="font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.4);font-family:monospace;text-transform:uppercase">Normal → click ★</div>
+      <div class="tp">
+        <div class="tp-header">
+          <div style="display:flex;align-items:center;gap:6px"><span class="tp-title">VIỆC HÔM NAY</span><span class="tp-count">1 / 3</span></div>
+          <span class="tp-collapse">thu gọn ↑</span>
+        </div>
+        <div class="tp-body" style="max-height:none">
+          <div class="tp-row">
+            <span class="drag-handle">⠿</span>
+            <div class="tp-check done"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="rgba(215,170,60,0.9)" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <span class="star">★</span>
+            <span class="tp-time">08:00</span>
+            <span class="tp-name done-text">Viết báo cáo</span>
+            <span class="tp-edit">›</span>
+          </div>
+          <!-- normal task — star dimmed, hoverable -->
+          <div class="tp-row" style="background:rgba(215,170,60,0.03);border:0.5px dashed rgba(215,170,60,0.20);border-radius:4px">
+            <span class="drag-handle">⠿</span>
+            <div class="tp-check normal"></div>
+            <span class="star hidden" title="Click để đặt ưu tiên">★</span>
+            <span class="tp-time">14:00</span>
+            <span class="tp-name normal-text">Đọc tài liệu</span>
+            <span class="tp-edit">›</span>
+          </div>
+        </div>
+        <div class="tp-footer">
+          <input class="tp-input" placeholder="+ Thêm việc hôm nay..." readonly />
+        </div>
+      </div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.45);text-align:center">★ mờ = chưa ưu tiên<br>hover → sáng lên → click → thành ★ vàng</div>
+    </div>
+
+    <!-- Already 3 priority → blocked -->
+    <div class="panel-wrap" style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="panel-label" style="font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.4);font-family:monospace;text-transform:uppercase">Đã đủ 3 ★ → blocked</div>
+      <div class="tp">
+        <div class="tp-header">
+          <div style="display:flex;align-items:center;gap:6px"><span class="tp-title">VIỆC HÔM NAY</span><span class="tp-count">0 / 4</span></div>
+          <span class="tp-collapse">thu gọn ↑</span>
+        </div>
+        <div class="tp-body" style="max-height:none">
+          <div class="tp-row"><span class="drag-handle">⠿</span><div class="tp-check"></div><span class="star">★</span><span class="tp-time">08:00</span><span class="tp-name priority-text">Task A</span><span class="tp-edit">›</span></div>
+          <div class="tp-row"><span class="drag-handle">⠿</span><div class="tp-check"></div><span class="star">★</span><span class="tp-time">10:00</span><span class="tp-name priority-text">Task B</span><span class="tp-edit">›</span></div>
+          <div class="tp-row"><span class="drag-handle">⠿</span><div class="tp-check"></div><span class="star">★</span><span class="tp-time">14:00</span><span class="tp-name priority-text">Task C</span><span class="tp-edit">›</span></div>
+          <!-- 4th task — try to set priority → show message inline -->
+          <div class="tp-row">
+            <span class="drag-handle">⠿</span>
+            <div class="tp-check normal"></div>
+            <span class="star-blocked">Đủ 3 rồi</span>
+            <span class="tp-time"></span>
+            <span class="tp-name normal-text" style="font-size:12px">Task D</span>
+            <span class="tp-edit">›</span>
+          </div>
+        </div>
+        <div class="tp-footer">
+          <input class="tp-input" placeholder="+ Thêm việc hôm nay..." readonly />
+        </div>
+      </div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.45);text-align:center">Message "Đủ 3 rồi" flash 1.5s rồi tắt<br>Không block — chỉ inform</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ ISSUE 3 ══════════════════════ -->
+<div class="section">
+  <h3>Issue 3 — Gradient fade (scroll indicator)</h3>
+  <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap">
+    <div class="panel-wrap" style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="panel-label" style="font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.4);font-family:monospace;text-transform:uppercase">Nhiều task → gradient fade bottom</div>
+      <div class="tp">
+        <div class="tp-header">
+          <div style="display:flex;align-items:center;gap:6px"><span class="tp-title">VIỆC HÔM NAY</span><span class="tp-count">1 / 6</span></div>
+          <span class="tp-collapse">thu gọn ↑</span>
+        </div>
+        <div class="tp-body">
+          <div class="tp-row"><span class="drag-handle">⠿</span><div class="tp-check done"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="rgba(215,170,60,0.9)" stroke-width="1.4" stroke-linecap="round"/></svg></div><span class="star">★</span><span class="tp-time">08:00</span><span class="tp-name done-text">Viết báo cáo</span><span class="tp-edit">›</span></div>
+          <div class="tp-row"><span class="drag-handle">⠿</span><div class="tp-check normal"></div><span class="star">★</span><span class="tp-time">09:30</span><span class="tp-name priority-text">Meeting team</span><span class="tp-edit">›</span></div>
+          <div class="tp-row"><span class="drag-handle">⠿</span><div class="tp-check normal"></div><span class="star">★</span><span class="tp-time">11:00</span><span class="tp-name priority-text">Review PR</span><span class="tp-edit">›</span></div>
+          <div class="tp-row"><span class="drag-handle">⠿</span><div class="tp-check normal"></div><span class="star hidden">★</span><span class="tp-time">14:00</span><span class="tp-name normal-text">Đọc tài liệu</span><span class="tp-edit">›</span></div>
+          <div class="tp-row"><span class="drag-handle">⠿</span><div class="tp-check normal"></div><span class="star hidden">★</span><span class="tp-time">15:30</span><span class="tp-name normal-text">Update Notion</span><span class="tp-edit">›</span></div>
+          <div class="tp-row"><span class="drag-handle">⠿</span><div class="tp-check normal"></div><span class="star hidden">★</span><span class="tp-time"></span><span class="tp-name normal-text">Email khách</span><span class="tp-edit">›</span></div>
+        </div>
+        <div class="tp-footer"><input class="tp-input" placeholder="+ Thêm việc hôm nay..." readonly /></div>
+      </div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.45);text-align:center">Gradient tối dần ở cuối danh sách<br>Báo hiệu "còn task bên dưới"</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ ISSUE 4 ══════════════════════ -->
+<div class="section">
+  <h3>Issue 4 — Edit modal: Tags chip + Subtask button</h3>
+  <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+
+    <!-- Tags chip autocomplete -->
+    <div class="mockup" style="max-width:300px;flex:1">
+      <div class="mockup-header">Tags — chip + autocomplete</div>
+      <div class="mockup-body" style="padding:0">
+        <div class="modal-mock">
+          <div class="modal-header">Chỉnh sửa <span style="margin-left:auto;cursor:pointer;opacity:0.4">✕</span></div>
+          <div class="modal-body">
+            <div class="field-line">Review pull request</div>
+            <div>
+              <span class="field-label">Nhãn</span>
+              <div class="chip-wrap">
+                <div class="chip">công việc <span class="chip-x">✕</span></div>
+                <input class="chip-input" value="dự" placeholder="nhãn..." />
+              </div>
+              <div class="chip-autocomplete">
+                <div class="chip-suggest hi">dự án</div>
+                <div class="chip-suggest">dự phòng</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtask fix -->
+    <div class="mockup" style="max-width:300px;flex:1">
+      <div class="mockup-header">Subtask — thêm nút ＋</div>
+      <div class="mockup-body" style="padding:0">
+        <div class="modal-mock">
+          <div class="modal-header">Chỉnh sửa</div>
+          <div class="modal-body">
+            <div class="field-line">Review pull request</div>
+            <div>
+              <span class="field-label">Việc nhỏ</span>
+              <div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,0.06)">
+                <div style="width:14px;height:14px;border-radius:3px;border:1.5px solid rgba(100,200,100,0.5);background:rgba(100,200,100,0.12);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 10 10" width="10" height="10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="rgba(50,150,50,0.8)" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <span style="font-size:13px;text-decoration:line-through;opacity:0.38">Đọc qua code</span>
+              </div>
+              <div class="sub-add-row">
+                <input class="sub-add-input" placeholder="Thêm việc nhỏ..." value="Viết comment" />
+                <button class="sub-add-btn">＋</button>
+              </div>
+              <div style="font-size:10px;color:rgba(0,0,0,0.28);margin-top:3px;font-family:monospace">Enter hoặc click ＋</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Approve -->
+<div class="options" style="max-width:680px;margin:24px auto 0">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content">
+      <h3>Duyệt thiết kế</h3>
+      <p>Tiến sang viết spec + plan</p>
+    </div>
+  </div>
+  <div class="option" data-choice="revise" onclick="toggleSelect(this)">
+    <div class="letter">↩</div>
+    <div class="content">
+      <h3>Muốn chỉnh sửa</h3>
+      <p>Cho biết cần thay đổi gì</p>
+    </div>
+  </div>
+</div>

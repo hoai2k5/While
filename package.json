@@ -1,0 +1,62 @@
+{
+  "name": "while",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@auth/drizzle-adapter": "^1.7.4",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@paralleldrive/cuid2": "^2.2.2",
+    "@tailwindcss/postcss": "^4.1.6",
+    "@tanstack/react-query": "^5.76.1",
+    "argon2": "^0.43.0",
+    "drizzle-orm": "^0.41.0",
+    "framer-motion": "^12.12.1",
+    "next": "^15.3.2",
+    "next-auth": "^5.0.0-beta.28",
+    "postgres": "^3.4.5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.6",
+    "zod": "^3.24.4",
+    "zustand": "^5.0.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "argon2",
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
+  },
+  "devDependencies": {
+    "@next/env": "^16.2.6",
+    "@playwright/test": "^1.52.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4.5.1",
+    "drizzle-kit": "^0.30.6",
+    "eslint": "^9",
+    "eslint-config-next": "^15.3.2",
+    "jsdom": "^29.1.1",
+    "typescript": "^5",
+    "vitest": "^3.2.1"
+  }
+}

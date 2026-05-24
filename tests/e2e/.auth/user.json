@@ -1,0 +1,25 @@
+{
+  "cookies": [
+    {
+      "name": "authjs.callback-url",
+      "value": "http%3A%2F%2Flocalhost%3A3000%2Ftoday",
+      "domain": "localhost",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "authjs.session-token",
+      "value": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIiwia2lkIjoiYi1ISnZzS1VPa3Y2VFVNaXJkTkhQaGxxSnpZdnV2ay1KUHZERHh0OUdPbjZoOGMwbXFjd3l1VHBEcmhYLXd5cHNteWY5SXFZY3ppdnpqQ1JjNzFDYVEifQ..Xjf8bAx6MBNkdrdh0XMCvg.HEQqwukt98DoOKzZieR2Es05KePiek1nMlFvEkTReYppA48EWeSzeq1HWhT8PxMbvJoYi4vjVetv-frvV8OWXmE1VfMPYmLKo_AJZpVZT659FMMxQZxcc3l9RBoCesHlZd5eeegVvKv0hRR8CXrQEu29Cpf37LIn_Ib2l8WjdNI8iXFSIKEUjRzRV0ezgFAfvzAkKGxZ8cfCHiEAsjC7WMnXhkw1qLju3l9QMtKBpvSF1bgDaBt8zJ0EM8PM7YgIPak6xOYEd7MRMdYr2uUd_g.GvncY64sF_GNa-5HcSLW2VaRKKKbk2DkrFKdrnQtzrM",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1781544323.092778,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}

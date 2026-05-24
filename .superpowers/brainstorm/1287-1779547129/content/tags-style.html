@@ -1,0 +1,180 @@
+<h2>Tags trong Edit Modal — Chọn kiểu nhập</h2>
+<p class="subtitle">Thay thế ô text "công việc, dự án, ..."</p>
+
+<style>
+  /* Modal mockup */
+  .modal-mock {
+    background: rgba(255,255,255,0.93);
+    border-radius: 14px;
+    border: 1px solid rgba(0,0,0,0.10);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+    overflow: hidden;
+    width: 100%;
+    font-family: system-ui, sans-serif;
+  }
+  .modal-header {
+    padding: 14px 18px 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(0,0,0,0.40);
+    font-family: monospace;
+    text-transform: uppercase;
+  }
+  .modal-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .field-label {
+    font-family: monospace;
+    font-size: 10px;
+    color: rgba(0,0,0,0.40);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .field-line {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.12);
+    background: transparent;
+    font-size: 14px;
+    color: rgba(0,0,0,0.80);
+    padding: 4px 0;
+    outline: none;
+  }
+  /* A — Chip input */
+  .chip-area {
+    display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.12);
+    padding-bottom: 6px; min-height: 30px;
+  }
+  .chip {
+    background: rgba(0,0,0,0.06); border-radius: 20px;
+    padding: 2px 9px 2px 9px; font-size: 12px; color: rgba(0,0,0,0.65);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .chip-remove { font-size: 10px; color: rgba(0,0,0,0.35); cursor: pointer; }
+  .chip-input {
+    border: none; background: transparent; font-size: 12px;
+    color: rgba(0,0,0,0.70); outline: none; min-width: 80px;
+    padding: 2px 0;
+  }
+  .chip-input::placeholder { color: rgba(0,0,0,0.28); }
+
+  /* B — Dropdown multi-select */
+  .tag-dropdown {
+    border: 1px solid rgba(0,0,0,0.10);
+    border-radius: 8px;
+    background: rgba(0,0,0,0.02);
+    overflow: hidden;
+  }
+  .tag-dropdown-header {
+    padding: 6px 10px;
+    font-size: 12px; color: rgba(0,0,0,0.40);
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .tag-option {
+    padding: 6px 10px; font-size: 12px; color: rgba(0,0,0,0.65);
+    display: flex; align-items: center; gap: 6px; cursor: pointer;
+  }
+  .tag-option:hover { background: rgba(0,0,0,0.03); }
+  .tag-check { width: 13px; height: 13px; border: 1.5px solid rgba(0,0,0,0.20); border-radius: 3px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .tag-check.on { background: rgba(0,0,0,0.75); border-color: transparent; }
+  .tag-selected-preview { display: flex; gap: 4px; flex-wrap: wrap; padding: 6px 10px; border-top: 1px solid rgba(0,0,0,0.06); }
+  .tag-badge { background: rgba(0,0,0,0.07); border-radius: 20px; padding: 2px 8px; font-size: 11px; color: rgba(0,0,0,0.60); }
+</style>
+
+<div class="split" style="max-width:800px;margin:0 auto;gap:20px;">
+
+  <!-- A: Chip input -->
+  <div class="mockup" style="flex:1">
+    <div class="mockup-header">A — Chip Input (gõ + Enter)</div>
+    <div class="mockup-body" style="padding:0">
+      <div class="modal-mock">
+        <div class="modal-header">Chỉnh sửa</div>
+        <div class="modal-body">
+          <div>
+            <span class="field-label">Tên</span>
+            <div style="border-bottom:1px solid rgba(0,0,0,0.12);font-size:14px;color:rgba(0,0,0,0.80);padding:4px 0">Review pull request</div>
+          </div>
+          <div>
+            <span class="field-label">Nhãn</span>
+            <div class="chip-area">
+              <div class="chip">công việc <span class="chip-remove">✕</span></div>
+              <div class="chip">dự án <span class="chip-remove">✕</span></div>
+              <input class="chip-input" placeholder="thêm nhãn..." />
+            </div>
+            <div style="font-size:10px;color:rgba(0,0,0,0.28);margin-top:4px;font-family:monospace">gõ tên nhãn rồi Enter</div>
+          </div>
+          <div>
+            <span class="field-label">Mô tả (tuỳ chọn)</span>
+            <div class="field-line" style="color:rgba(0,0,0,0.28);font-style:italic">Ghi chú thêm nếu cần...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:10px 12px">
+      <strong>Ưu điểm:</strong> Tự do tạo nhãn mới. Không bị giới hạn bởi danh sách có sẵn.<br>
+      <strong>Nhược điểm:</strong> Phải nhớ tên nhãn đã dùng. Dễ gõ sai ("cong viec" vs "công việc").
+    </div>
+  </div>
+
+  <!-- B: Predefined dropdown -->
+  <div class="mockup" style="flex:1">
+    <div class="mockup-header">B — Dropdown (chọn từ danh sách)</div>
+    <div class="mockup-body" style="padding:0">
+      <div class="modal-mock">
+        <div class="modal-header">Chỉnh sửa</div>
+        <div class="modal-body">
+          <div>
+            <span class="field-label">Tên</span>
+            <div style="border-bottom:1px solid rgba(0,0,0,0.12);font-size:14px;color:rgba(0,0,0,0.80);padding:4px 0">Review pull request</div>
+          </div>
+          <div>
+            <span class="field-label">Nhãn</span>
+            <div class="tag-dropdown">
+              <div class="tag-dropdown-header">
+                <span>Chọn nhãn...</span>
+                <span style="font-size:10px">▼</span>
+              </div>
+              <div class="tag-option"><div class="tag-check on"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div> công việc</div>
+              <div class="tag-option"><div class="tag-check"></div> cá nhân</div>
+              <div class="tag-option"><div class="tag-check on"><svg width="8" height="6" viewBox="0 0 8 6" fill="none"><path d="M1 3L3 5L7 1" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div> dự án</div>
+              <div class="tag-option"><div class="tag-check"></div> học tập</div>
+              <div class="tag-selected-preview">
+                <span class="tag-badge">công việc</span>
+                <span class="tag-badge">dự án</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="field-label">Mô tả (tuỳ chọn)</span>
+            <div class="field-line" style="color:rgba(0,0,0,0.28);font-style:italic">Ghi chú thêm nếu cần...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:10px 12px">
+      <strong>Ưu điểm:</strong> Nhất quán, không sai chính tả. Click nhanh hơn gõ.<br>
+      <strong>Nhược điểm:</strong> Cần xác định danh sách nhãn từ trước. Không linh hoạt.
+    </div>
+  </div>
+
+</div>
+
+<div class="options" style="margin-top:24px;max-width:800px;margin-left:auto;margin-right:auto">
+  <div class="option" data-choice="chip" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Chip Input</h3>
+      <p>Gõ tên nhãn → Enter để thêm. Tự do tạo nhãn mới bất kỳ lúc nào.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="dropdown" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Dropdown chọn</h3>
+      <p>Chọn từ danh sách nhãn cố định. Gọn, nhất quán, không lo sai tên.</p>
+    </div>
+  </div>
+</div>

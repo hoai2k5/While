@@ -1,0 +1,57 @@
+<h2>Greeting "Chào buổi sáng ✦" — Đặt ở đâu?</h2>
+<p class="subtitle">Hiện tại greeting nằm trong TaskColumn (h1 to, 28px). Khi chuyển sang TaskPanel compact 220px, greeting không còn chỗ.</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Xóa greeting hoàn toàn</h3>
+      <p>Layout corner-based không cần greeting — CalendarWidget (ngày/giờ góc trên phải) đã là "anchor" của ngày. Bỏ bớt clutter, center trống hơn.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Greeting nhỏ trong TaskPanel header</h3>
+      <p>Đặt greeting italic muted ngay dưới title "VIỆC HÔM NAY" trong panel. Font nhỏ ~9px, opacity thấp. Tinh tế, không chiếm không gian.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Floating text giữa màn hình (fade out)</h3>
+      <p>Greeting xuất hiện fade-in ở trung tâm lúc load, rồi fade-out sau 3 giây. Chỉ show 1 lần/session. Cảm giác ritual, không chiếm layout.</p>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:20px;padding:12px 16px;background:rgba(255,255,255,0.04);border-radius:8px;border:1px solid rgba(255,255,255,0.08);">
+  <p style="font-size:12px;color:rgba(255,255,255,0.5);margin:0 0 6px;font-style:italic;">Minh họa — Greeting trong TaskPanel (Option B):</p>
+  <div style="width:220px;background:rgba(18,14,8,0.62);border:0.5px solid rgba(215,170,60,0.2);border-radius:10px;padding:9px 10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+      <span style="color:rgba(255,255,255,0.85);font-size:9px;letter-spacing:1.5px;font-family:monospace;">✦ VIỆC HÔM NAY</span>
+      <span style="color:rgba(255,255,255,0.3);font-size:8px;">thu gọn ↑</span>
+    </div>
+    <div style="color:rgba(255,255,255,0.28);font-size:8px;font-style:italic;margin-bottom:6px;border-bottom:0.5px solid rgba(255,255,255,0.07);padding-bottom:5px;">Chào buổi sáng ✦</div>
+    <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px;">
+      <div style="width:9px;height:9px;border:1.5px solid rgba(215,170,60,0.4);border-radius:2px;flex-shrink:0;"></div>
+      <span style="color:rgba(215,170,60,0.45);font-size:7.5px;font-family:monospace;">01</span>
+      <span style="color:rgba(255,255,255,0.25);font-size:7px;font-family:monospace;">09:00</span>
+      <span style="color:rgba(255,255,255,0.7);font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100px;">Tên task 1...</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;margin-bottom:4px;">
+      <div style="width:9px;height:9px;border:1.5px solid rgba(215,170,60,0.4);border-radius:2px;flex-shrink:0;"></div>
+      <span style="color:rgba(215,170,60,0.45);font-size:7.5px;font-family:monospace;">02</span>
+      <span style="color:rgba(255,255,255,0.25);font-size:7px;font-family:monospace;">14:00</span>
+      <span style="color:rgba(255,255,255,0.7);font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100px;">Tên task 2...</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;opacity:0.6;">
+      <div style="width:9px;height:9px;background:rgba(215,170,60,0.2);border:1.5px solid rgba(215,170,60,0.4);border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:5px;color:rgba(215,170,60,0.9);">✓</span>
+      </div>
+      <span style="color:rgba(215,170,60,0.45);font-size:7.5px;font-family:monospace;">03</span>
+      <span style="color:rgba(255,255,255,0.25);font-size:7px;font-family:monospace;">—</span>
+      <span style="color:rgba(255,255,255,0.4);font-size:8px;text-decoration:line-through;max-width:100px;overflow:hidden;white-space:nowrap;">Task đã xong</span>
+    </div>
+  </div>
+</div>
