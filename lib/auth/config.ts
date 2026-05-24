@@ -53,6 +53,13 @@ export const authConfig: NextAuthConfig = {
     }),
   ],
   callbacks: {
+    async redirect({ url, baseUrl }) {
+      // Relative path → resolve against the real origin, not AUTH_URL
+      if (url.startsWith("/")) return `${baseUrl}${url}`;
+      // Same origin → allow
+      if (url.startsWith(baseUrl)) return url;
+      return `${baseUrl}/today`;
+    },
     async jwt({ token, user }) {
       // On sign-in, `user` is the object returned by `authorize`. Persist id into token.
       if (user) {
